@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30+ Fat Loss Reset Quiz</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f4ef;
+  color: #111;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+p {
+  line-height: 1.6;
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.option {
+  background: #fff;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: #111;
+}
+
+.hidden {
+  display: none;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 40px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HERO -->
+<div id="hero">
+  <h1>Why fat loss feels harder after 30</h1>
+  <p>Take this 2-minute reset quiz and find out what’s really holding your progress back</p>
+  <button onclick="startQuiz()">Start the Reset Quiz</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+  <h2 id="question"></h2>
+  <div id="options"></div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="hidden">
+  <h2 id="resultTitle"></h2>
+  <p id="resultText"></p>
+
+  <h3>Want a personalised reset plan?</h3>
+  <input type="text" placeholder="Email or Instagram handle">
+  <button>Get My Reset Plan</button>
+
+  <h3 style="margin-top:30px;">Ready to finally make this work?</h3>
+  <button onclick="window.location.href='https://www.instagram.com/callumyoungcoaching/'">
+    DM RESET on Instagram
+  </button>
+</div>
+
+<div class="footer">
+  Callum Young Coaching<br>
+  Women’s Weight Loss Coach
+</div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    q: "What age range are you in?",
+    a: ["30–35", "36–40", "41–45", "46+"]
+  },
+  {
+    q: "What’s your biggest frustration right now?",
+    a: ["Stubborn belly fat", "Low energy", "Weight not moving", "Bloating", "All of the above"]
+  },
+  {
+    q: "How consistent are you?",
+    a: ["Very consistent", "On and off", "Restart every Monday"]
+  },
+  {
+    q: "How stressed do you feel most days?",
+    a: ["Low", "Moderate", "High"]
+  },
+  {
+    q: "How is your sleep?",
+    a: ["Great", "Okay", "Poor"]
+  },
+  {
+    q: "Your current diet approach?",
+    a: ["Tracking calories", "Eating clean", "Random dieting", "No structure"]
+  },
+  {
+    q: "How do you usually exercise?",
+    a: ["Gym", "Home workouts", "Walking only", "Not consistent"]
+  }
+];
+
+let current = 0;
+let score = 0;
+
+function startQuiz() {
+  document.getElementById("hero").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  document.getElementById("question").innerText = questions[current].q;
+  const optionsDiv = document.getElementById("options");
+  optionsDiv.innerHTML = "";
+
+  questions[current].a.forEach(option => {
+    const div = document.createElement("div");
+    div.className = "option";
+    div.innerText = option;
+    div.onclick = () => selectAnswer(option);
+    optionsDiv.appendChild(div);
+  });
+}
+
+function selectAnswer(answer) {
+  if (
+    answer === "All of the above" ||
+    answer === "Restart every Monday" ||
+    answer === "High" ||
+    answer === "Poor" ||
+    answer === "No structure" ||
+    answer === "Not consistent"
+  ) {
+    score += 2;
+  } else if (
+    answer === "On and off" ||
+    answer === "Moderate" ||
+    answer === "Okay"
+  ) {
+    score += 1;
+  }
+
+  current++;
+
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  let title = "";
+  let text = "";
+
+  if (score <= 4) {
+    title = "Your Reset Type: Metabolic Reset";
+    text = "Your body needs better fuel, movement balance, and recovery. Once metabolism is supported properly, fat loss becomes easier again.";
+  } else if (score <= 8) {
+    title = "Your Reset Type: Hormone and Habit Reset";
+    text = "Fat loss isn’t failing you. Stress, sleep, and habits are driving the plateau. Reset those and your body responds again.";
+  } else {
+    title = "Your Reset Type: Structure and Consistency Reset";
+    text = "You don’t need more motivation. You need a simple structure that fits your life and removes decision fatigue.";
+  }
+
+  document.getElementById("resultTitle").innerText = title;
+  document.getElementById("resultText").innerText = text;
+}
+</script>
+
+<!--
+HOW TO HOST FREE:
+1. Save this file as index.html
+2. Create a GitHub account
+3. New repository → name it anything
+4. Upload index.html
+5. Go to Settings → Pages → Deploy from main branch
+6. Your site goes live free
+-->
+
+</body>
+</html>
